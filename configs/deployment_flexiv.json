@@ -1,0 +1,11 @@
+{
+  "checkpoint": "checkpoints/dual_lift/dp_command.pt",
+  "device": "cuda",
+  "frequency_hz": 15,
+  "flexiv_runner": {
+    "root": "../flexiv-policy-runner",
+    "task_config": "configs/tasks/water_pipe.yaml"
+  },
+  "interface_root": "/home/nematrix/linhao_workspace/data_collector_web_v0.4.5/thirdparty/flexiv-robot-interface-main",
+  "dual_lift_config": "/home/nematrix/forte_embodied_toolchain/data_collector_web-v0.4.9-x86_64/configs/dual_lift.py"
+}

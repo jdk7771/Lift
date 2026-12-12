@@ -1,0 +1,25 @@
+{
+  "data": "/media/nematrix/50AA6D45AA6D28A48/data/lerobot/dual_lift_dualarm_tcp_15hz_v1",
+  "output_dir": "checkpoints/dual_lift",
+  "model": {
+    "cameras": ["images.global"],
+    "history": 4, "horizon": 16, "n_action_steps": 8,
+    "image_size": 128, "crop_size": 112, "width": 128, "down_dims": [256, 512, 1024],
+    "force_frame": "tcp", "force_scale": 10.0,
+    "base_poses": [[0,0,0,1,0,0,0],[0,0,0,1,0,0,0]],
+    "tool_mass": [0,0], "gravity": [0,0,-9.80665],
+    "force_bias": [[0,0,0],[0,0,0]], "signals": "aligned/dual_lift_15hz.npz"
+  },
+  "training": {
+    "steps": 10000, "batch_size": 16, "workers": 4, "seed": 42,
+    "lr": 0.0001, "warmup_steps": 500, "grad_clip": 1.0, "ema_decay": 0.999
+  },
+  "experiments": {
+    "dp_command": {"variant": "dp", "action_space": "tcp", "target_source": "command"},
+    "dp_state": {"variant": "dp", "action_space": "tcp", "target_source": "state"},
+    "bimanual_command": {"variant": "bimanual", "action_space": "tcp", "target_source": "command"},
+    "bimanual_state": {"variant": "bimanual", "action_space": "tcp", "target_source": "state"},
+    "paper_joint_command": {"variant": "bimanual", "action_space": "joint", "target_source": "command"},
+    "paper_joint_state": {"variant": "bimanual", "action_space": "joint", "target_source": "state"}
+  }
+}
