@@ -1,0 +1,38 @@
+{
+  "data": "/mnt/data/dakun/data/dual_lift_dualarm_tcp_15hz_v1",
+  "output_dir": "/mnt/data/dakun/repos/bimanual_diffusion_policy/checkpoints/dual_lift",
+  "model": {
+    "cameras": ["images.global"],
+    "history": 4,
+    "horizon": 32,
+    "n_action_steps": 8,
+    "image_size": 128,
+    "crop_size": 112,
+    "width": 128,
+    "down_dims": [256, 512, 1024],
+    "force_frame": "tcp",
+    "force_scale": 10.0,
+    "base_poses": [[0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0]],
+    "tool_mass": [0, 0],
+    "gravity": [0, 0, -9.80665],
+    "force_bias": [[0, 0, 0], [0, 0, 0]],
+    "signals": "/mnt/data/dakun/repos/bimanual_diffusion_policy/aligned/dual_lift_15hz.npz"
+  },
+  "training": {
+    "steps": 50000,
+    "batch_size": 32,
+    "workers": 4,
+    "seed": 42,
+    "lr": 0.0001,
+    "warmup_steps": 500,
+    "grad_clip": 1.0,
+    "ema_decay": 0.999,
+    "save_steps": [30000, 50000]
+  },
+  "experiments": {
+    "dp_state": {"variant": "dp", "action_space": "tcp", "target_source": "state"},
+    "bimanual_state": {"variant": "bimanual", "action_space": "tcp", "target_source": "state"},
+    "dp_command": {"variant": "dp", "action_space": "tcp", "target_source": "command"},
+    "bimanual_command": {"variant": "bimanual", "action_space": "tcp", "target_source": "command"}
+  }
+}
